@@ -66,7 +66,7 @@ data.updated = now;
 writeFileSync('leaderboard.json', JSON.stringify(data, null, 2) + '\n');
 
 const rank = data.players.findIndex(p => p.user.toLowerCase() === user.toLowerCase()) + 1;
-const medal = ['🥇', '🥈', '🥉'];
+const medal = [1, 2, 3].map(n => `<img src="assets/icons/medal-${n}.svg" width="22" height="22" alt="${n}">`);
 const fmt = d => new Date(d).toLocaleDateString('es-CR', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'America/Costa_Rica' });
 const rows = data.players.slice(0, TOP).map((p, i) =>
   `| ${medal[i] || i + 1} | <img src="https://github.com/${p.user}.png?size=40" width="20" height="20" alt=""> [@${p.user}](https://github.com/${p.user}) | **${p.score}** | ${fmt(p.date)} |`
