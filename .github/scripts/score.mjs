@@ -77,7 +77,7 @@ const table = [
   '|:-:|:--|:-:|:-:|',
   ...rows,
   '',
-  `<sub>${data.players.length} jugador${data.players.length === 1 ? '' : 'es'} · ${plays} partida${plays === 1 ? '' : 's'} publicadas · actualizado automáticamente</sub>`
+  `<sub>${data.players.length} jugador${data.players.length === 1 ? '' : 'es'} · ${plays} partida${plays === 1 ? '' : 's'} publicada${plays === 1 ? '' : 's'} · actualizado automáticamente</sub>`
 ].join('\n');
 
 const readme = readFileSync('README.md', 'utf8');
