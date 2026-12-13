@@ -1,7 +1,7 @@
-<h1 align="center">Hola, soy Julio 👋</h1>
+<h1 align="center">Hola, soy Julio <img src="assets/icons/sparkles.svg" width="30" height="30" alt=""></h1>
 
 <p align="center">
-  <b>Desarrollador Full Stack</b> · Web y móvil · Freelance desde Costa Rica 🇨🇷
+  <b>Desarrollador Full Stack</b> · Web y móvil · Freelance desde Costa Rica
 </p>
 
 <p align="center">
@@ -10,18 +10,18 @@
   <a href="https://jaen16.github.io/Jaen16/game/"><img src="https://img.shields.io/badge/▶_Jugar_Ship_It-a855f7?style=for-the-badge" alt="Jugar Ship It"></a>
 </p>
 
-<br>
+<p align="center"><img src="assets/divider.svg" width="100%" alt=""></p>
 
-## 🚀 Sobre mí
+## <img src="assets/icons/user.svg" width="26" height="26" alt=""> Sobre mí
 
 Construyo productos digitales para negocios, **de la idea al deploy**: la interfaz, el backend, la base de datos y la puesta en producción. Me gusta el software rápido, claro y fácil de mantener.
 
-- 💼 Trabajo como **freelance** con empresas y emprendedores
-- 🌐 Hago **sitios y aplicaciones web** modernas y rápidas
-- 📱 Desarrollo **apps móviles** para que tus clientes te tengan en el bolsillo
-- ⚙️ Me encargo del **backend, las APIs y el despliegue** con Docker
+<img src="assets/icons/briefcase.svg" width="18" height="18" alt=""> &nbsp;Trabajo como **freelance** con empresas y emprendedores<br>
+<img src="assets/icons/globe.svg" width="18" height="18" alt=""> &nbsp;Hago **sitios y aplicaciones web** modernas y rápidas<br>
+<img src="assets/icons/phone.svg" width="18" height="18" alt=""> &nbsp;Desarrollo **apps móviles** para que tus clientes te tengan en el bolsillo<br>
+<img src="assets/icons/server.svg" width="18" height="18" alt=""> &nbsp;Me encargo del **backend, las APIs y el despliegue** con Docker
 
-## 🛠️ Stack
+## <img src="assets/icons/code.svg" width="26" height="26" alt=""> Stack
 
 <p>
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
@@ -35,15 +35,31 @@ Construyo productos digitales para negocios, **de la idea al deploy**: la interf
   <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git">
 </p>
 
-## 🧩 Lo que he construido
+## <img src="assets/icons/layers.svg" width="26" height="26" alt=""> Lo que he construido
 
-| 🗂️ Gestión y CRM | 🛒 Ventas en línea | 📱 Webs y apps |
-|:--|:--|:--|
-| Sistemas para organizar clientes, ventas e inventario | Plataformas de venta y catálogos para negocios | Sitios y apps móviles para marcas y emprendedores |
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <img src="assets/icons/database.svg" width="34" height="34" alt=""><br>
+      <b>Gestión y CRM</b><br>
+      <sub>Sistemas para organizar clientes, ventas e inventario.</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="assets/icons/cart.svg" width="34" height="34" alt=""><br>
+      <b>Ventas en línea</b><br>
+      <sub>Plataformas de venta y catálogos para negocios.</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="assets/icons/devices.svg" width="34" height="34" alt=""><br>
+      <b>Webs y apps</b><br>
+      <sub>Sitios y apps móviles para marcas y emprendedores.</sub>
+    </td>
+  </tr>
+</table>
 
-> 🔒 La mayoría son proyectos de clientes, por eso los repositorios son privados. **¿Quieres ver una demo? Escríbeme.**
+<img src="assets/icons/lock.svg" width="16" height="16" alt=""> &nbsp;<sub>La mayoría son proyectos de clientes, por eso los repositorios son privados. <b>¿Quieres ver una demo? Escríbeme.</b></sub>
 
-## 📈 Actividad
+## <img src="assets/icons/activity.svg" width="26" height="26" alt=""> Actividad
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jaen16/Jaen16/output/snake-dark.svg">
@@ -51,7 +67,7 @@ Construyo productos digitales para negocios, **de la idea al deploy**: la interf
   <img src="https://raw.githubusercontent.com/Jaen16/Jaen16/output/snake-light.svg" alt="Snake recorriendo mi gráfica de contribuciones">
 </picture>
 
-## 🎮 Ship It
+## <img src="assets/icons/gamepad.svg" width="26" height="26" alt=""> Ship It
 
 Un minijuego que hice para el perfil: **lleva el deploy a producción sin chocar con los bugs**. Dura unos 30 segundos. ¿Me superas?
 
@@ -63,18 +79,20 @@ Un minijuego que hice para el perfil: **lleva el deploy a producción sin chocar
   <a href="https://jaen16.github.io/Jaen16/game/"><img src="https://img.shields.io/badge/▶_Jugar_ahora-a855f7?style=for-the-badge" alt="Jugar ahora"></a>
 </p>
 
-### 🏆 Ranking
+### <img src="assets/icons/trophy.svg" width="22" height="22" alt=""> Ranking
 
 <!-- LEADERBOARD:START -->
 | # | Jugador | Score | Fecha |
 |:-:|:--|:-:|:-:|
-| 🥇 | <img src="https://github.com/Jaen16.png?size=40" width="20" height="20" alt=""> [@Jaen16](https://github.com/Jaen16) | **8** | 13 dic 2026 |
+| <img src="assets/icons/medal-1.svg" width="22" height="22" alt="1"> | <img src="https://github.com/Jaen16.png?size=40" width="20" height="20" alt=""> [@Jaen16](https://github.com/Jaen16) | **8** | 13 dic 2026 |
 
 <sub>1 jugador · 1 partida publicada · actualizado automáticamente</sub>
 <!-- LEADERBOARD:END -->
 
 <sub>Al terminar una partida pulsa <b>Publicar en el ranking</b> y aparecerás aquí en unos segundos.</sub>
 
-## 📫 ¿Trabajamos juntos?
+<p align="center"><img src="assets/divider.svg" width="100%" alt=""></p>
+
+## <img src="assets/icons/mail.svg" width="26" height="26" alt=""> ¿Trabajamos juntos?
 
 Si tienes una idea o un negocio que necesita una herramienta digital, **hablemos**. Estoy disponible para proyectos freelance.
