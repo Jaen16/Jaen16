@@ -1,42 +1,37 @@
-<h1 align="center">Hola, soy Julio 👋</h1>
-<h3 align="center">Desarrollador Full Stack · Web y móvil · Freelance para negocios</h3>
+Hola, soy Julio. Desarrollo productos web y móviles para negocios, como freelance desde Costa Rica.
 
-<p align="center">
-  Construyo sitios, aplicaciones y sistemas a medida que ayudan a los negocios a vender más y trabajar mejor.
-</p>
+Me encargo de todo el proceso: la interfaz, el backend, la base de datos y la puesta en producción.
+
+**Stack:** TypeScript · JavaScript · Astro · C# / .NET · HTML · CSS · Docker
+
+**Lo que he construido:**
+
+- Sistemas de gestión y CRM para empresas
+- Plataformas de venta y catálogos en línea
+- Sitios web y apps móviles para negocios y marcas personales
+
+La mayoría son proyectos de clientes, por eso los repositorios son privados. Si quieres ver una demo, escríbeme.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jaen16/Jaen16/output/snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Jaen16/Jaen16/output/snake-light.svg">
+  <img src="https://raw.githubusercontent.com/Jaen16/Jaen16/output/snake-light.svg" alt="Snake recorriendo mi gráfica de contribuciones">
+</picture>
 
 ---
 
-### 🚀 Qué hago
+### Ship It
 
-- 🌐 **Sitios y aplicaciones web**: rápidos, modernos y adaptados a cualquier pantalla.
-- 📱 **Apps móviles**: la misma idea de tu web, en el bolsillo de tus clientes.
-- 🧩 **Sistemas para negocios**: CRM, paneles de gestión, catálogos y ventas en línea.
-- ⚙️ **Backend y APIs**: lógica de negocio, bases de datos e integraciones.
-- 🐳 **Despliegue**: proyectos listos para producción con Docker.
+Un minijuego que hice para el perfil: lleva el deploy a producción sin chocar con los bugs. Dura unos 30 segundos.
 
-### 🛠️ Tecnologías
+[![Captura de Ship It](assets/ship-it.png)](https://jaen16.github.io/Jaen16/game/)
 
-<p>
-  <img src="https://skillicons.dev/icons?i=ts,js,astro,cs,dotnet,html,css,docker,git&perline=9" alt="TypeScript, JavaScript, Astro, C#, .NET, HTML, CSS, Docker, Git" />
-</p>
+**[▶ Jugar](https://jaen16.github.io/Jaen16/game/)** · Al terminar puedes publicar tu score y aparecer aquí:
 
-### 💼 Proyectos
+<!-- LEADERBOARD:START -->
+| # | Jugador | Score | Fecha |
+|:-:|:--|:-:|:-:|
+| — | Aún nadie | — | — |
 
-La mayoría de mis proyectos son de clientes, por eso sus repositorios son privados. Entre ellos hay:
-
-- Sistemas de gestión y CRM para empresas.
-- Plataformas de venta y catálogos en línea.
-- Sitios web y apps móviles para negocios y marcas personales.
-
-¿Quieres ver una demo o conocer un proyecto en detalle? Escríbeme.
-
-### 📈 Actividad
-
-<p>
-  <img src="https://streak-stats.demolab.com?user=Jaen16&locale=es&hide_border=true" alt="Racha de contribuciones de Jaen16" />
-</p>
-
-### 🤝 Trabajemos juntos
-
-Estoy disponible para proyectos freelance. Si tienes una idea o un negocio que necesita presencia digital, hablemos.
+<sub>El ranking se actualiza solo cada vez que alguien publica su score.</sub>
+<!-- LEADERBOARD:END -->
