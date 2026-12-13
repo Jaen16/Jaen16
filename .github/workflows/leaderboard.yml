@@ -1,0 +1,51 @@
+name: Ship It · ranking
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: leaderboard
+  cancel-in-progress: false
+
+jobs:
+  score:
+    if: startsWith(github.event.issue.title, 'Ship It score:')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validar y guardar el score
+        id: score
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_USER: ${{ github.event.issue.user.login }}
+        run: node .github/scripts/score.mjs
+
+      - name: Publicar el ranking
+        if: steps.score.outputs.accepted == 'true'
+        env:
+          ISSUE_USER: ${{ github.event.issue.user.login }}
+          SCORE: ${{ steps.score.outputs.score }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add leaderboard.json README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Ranking: @${ISSUE_USER} ${SCORE}"
+            git push
+          fi
+
+      - name: Responder y cerrar el issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          if [ -f comment.md ]; then gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file comment.md; fi
+          gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY"
