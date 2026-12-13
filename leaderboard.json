@@ -1,5 +1,12 @@
 {
   "game": "Ship It",
-  "updated": null,
-  "players": []
+  "updated": "2026-12-13T22:32:59.654Z",
+  "players": [
+    {
+      "user": "Jaen16",
+      "score": 8,
+      "date": "2026-12-13T22:32:59.654Z",
+      "plays": 1
+    }
+  ]
 }

@@ -31,7 +31,7 @@ Un minijuego que hice para el perfil: lleva el deploy a producción sin chocar c
 <!-- LEADERBOARD:START -->
 | # | Jugador | Score | Fecha |
 |:-:|:--|:-:|:-:|
-| — | Aún nadie | — | — |
+| 🥇 | <img src="https://github.com/Jaen16.png?size=40" width="20" height="20" alt=""> [@Jaen16](https://github.com/Jaen16) | **8** | 13 dic 2026 |
 
-<sub>El ranking se actualiza solo cada vez que alguien publica su score.</sub>
+<sub>1 jugador · 1 partida publicadas · actualizado automáticamente</sub>
 <!-- LEADERBOARD:END -->
