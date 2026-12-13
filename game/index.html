@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Ship It · un minijuego de Julio Jaen</title>
+<meta name="description" content="Lleva tu deploy a producción esquivando bugs y entra al ranking del perfil de GitHub de Jaen16.">
+<style>
+  :root { --bg: #0a0b10; --fg: #e8ecf5; --muted: #7c8aa8; --blue: #60a5fa; --violet: #a78bfa; --line: rgba(255,255,255,.1); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); overflow: hidden;
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+  #wrap { position: fixed; inset: 0; display: grid; place-items: center; }
+  canvas { display: block; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(96,165,250,.06); }
+  .overlay { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
+  .overlay.hidden, .hidden { display: none !important; }
+  .overlay > * { pointer-events: auto; }
+  .kicker { font-family: 'Cascadia Code', Consolas, Menlo, monospace; font-size: 13px; color: var(--muted); letter-spacing: .04em; margin-bottom: 10px; }
+  .kicker b { color: var(--blue); font-weight: 400; }
+  h1 { margin: 0; font-weight: 700; font-size: clamp(40px, 7vw, 72px); letter-spacing: -.03em;
+    background: linear-gradient(180deg, #fff, #a8b3cf); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { color: #c3cbe0; margin: 8px 0 22px; font-size: clamp(14px, 2vw, 17px); }
+  .big { font-weight: 700; font-size: clamp(64px, 11vw, 110px); line-height: 1; letter-spacing: -.04em; margin: 4px 0;
+    background: linear-gradient(180deg, #fff, #93a4c8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 18px; }
+  .btn { font: inherit; font-weight: 600; font-size: 15px; padding: 11px 20px; border-radius: 10px; cursor: pointer; text-decoration: none;
+    border: 1px solid var(--line); color: var(--fg); background: rgba(255,255,255,.04); transition: transform .12s, background .2s, border-color .2s; }
+  .btn:hover { transform: translateY(-1px); background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.2); }
+  .btn.primary { background: #fff; color: #0a0b10; border-color: #fff; }
+  .btn.primary:hover { background: #e3e9f7; }
+  .board { margin-top: 22px; min-width: 280px; font-size: 14px; background: rgba(15,18,32,.8); border: 1px solid var(--line);
+    border-radius: 14px; padding: 12px 18px; backdrop-filter: blur(6px); }
+  .board h3 { margin: 0 0 8px; font: 500 11px 'Cascadia Code', Consolas, monospace; letter-spacing: .14em; color: var(--muted); text-align: left; }
+  .board ol { margin: 0; padding: 0; list-style: none; }
+  .board li { display: flex; justify-content: space-between; gap: 18px; padding: 5px 0; border-top: 1px solid rgba(255,255,255,.05); }
+  .board li:first-child { border-top: 0; }
+  .board li span:last-child { font-family: 'Cascadia Code', Consolas, monospace; color: var(--blue); }
+  .hint { margin-top: 16px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+  kbd { font: 11px 'Cascadia Code', Consolas, monospace; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; color: #c3cbe0; }
+  .new { font: 600 12px 'Cascadia Code', Consolas, monospace; letter-spacing: .12em; color: #4ade80; margin-top: 4px; }
+  #foot { position: absolute; bottom: 10px; font-size: 12px; color: var(--muted); }
+  #foot a { color: inherit; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c" width="900" height="520" aria-label="Juego Ship It"></canvas>
+
+  <div id="start" class="overlay">
+    <div class="kicker">~/jaen16 <b>❯</b> npm run deploy</div>
+    <h1>Ship It</h1>
+    <p class="sub">Lleva tu deploy a producción sin chocar con los bugs.</p>
+    <div class="row"><button id="play" class="btn primary">Jugar</button></div>
+    <div class="board" id="board1"><h3>TOP JUGADORES</h3><ol><li><span>Cargando…</span><span></span></li></ol></div>
+    <p class="hint"><kbd>Espacio</kbd> o clic para impulsarte · <kbd>M</kbd> sonido</p>
+  </div>
+
+  <div id="over" class="overlay hidden">
+    <div class="kicker" id="reason">✖ build failed</div>
+    <div class="big" id="final">0</div>
+    <div id="newbest" class="new hidden">NUEVO RÉCORD PERSONAL</div>
+    <div class="sub" id="bestline" style="margin:6px 0 0">Tu mejor: 0</div>
+    <div class="row">
+      <a id="publish" class="btn primary" target="_blank" rel="noopener">Publicar en el ranking</a>
+      <button id="again" class="btn">Reintentar</button>
+    </div>
+    <p class="hint">“Publicar” abre GitHub con tu score listo: solo pulsa <b>Create</b>.<br>Tu usuario aparecerá en el ranking del perfil.</p>
+  </div>
+
+  <div id="foot">un minijuego de <a href="https://github.com/Jaen16" target="_blank" rel="noopener">Julio Jaen</a></div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const REPO = 'Jaen16/Jaen16';
+  const SALT = 'SHIPIT-JAEN16-v1';
+  const W = 900, H = 520;
+  const BUGS = ['bug', '500', 'null', 'NaN', '404', 'CORS', 'OOM', 'timeout', 'panic', 'race', 'leak', '503'];
+
+  const cv = document.getElementById('c');
+  const ctx = cv.getContext('2d');
+  const $ = id => document.getElementById(id);
+
+  function fit() {
+    const s = Math.min(window.innerWidth * 0.96 / W, (window.innerHeight - 40) * 0.96 / H);
+    cv.style.width = (W * s) + 'px'; cv.style.height = (H * s) + 'px';
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', fit); fit();
+
+  // ---------- sonido ----------
+  let audio = null, muted = localStorage.getItem('si_muted') === '1';
+  function tone(freq, dur, type = 'sine', vol = 0.05, slide = 0) {
+    if (muted) return;
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.type = type; o.frequency.value = freq;
+      if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, freq + slide), audio.currentTime + dur);
+      g.gain.setValueAtTime(vol, audio.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + dur);
+      o.connect(g); g.connect(audio.destination); o.start(); o.stop(audio.currentTime + dur);
+    } catch (e) {}
+  }
+
+  function fnv(str) {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    return h.toString(16).padStart(8, '0');
+  }
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+
+  function rr(x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+
+  // ---------- estado ----------
+  let state = 'start';
+  let ship, walls, particles, checks, score, speed, spawnX, gridOff, shake, t0, runMs, seed, flash, time = 0, lastHit = '';
+  let best = +localStorage.getItem('si_best') || 0;
+
+  function reset() {
+    ship = { x: 200, y: 250, vy: 0, rot: 0, trail: [] };
+    walls = []; particles = []; checks = [];
+    score = 0; speed = 250; spawnX = 0; gridOff = 0; shake = 0; flash = 0;
+    seed = Math.random().toString(36).slice(2, 10);
+  }
+  reset();
+
+  function start() {
+    reset(); state = 'play'; t0 = performance.now(); runMs = 0;
+    $('start').classList.add('hidden'); $('over').classList.add('hidden');
+    thrust();
+  }
+
+  function thrust() {
+    if (state !== 'play') return;
+    ship.vy = -360;
+    tone(440, .08, 'sine', .04, 220);
+  }
+
+  function crash(what) {
+    state = 'over'; lastHit = what || 'bug';
+    runMs = Math.round(performance.now() - t0);
+    shake = 10; flash = .6;
+    tone(160, .45, 'triangle', .07, -110);
+    for (let i = 0; i < 46; i++) {
+      const a = rand(0, Math.PI * 2), v = rand(60, 360);
+      particles.push({ x: ship.x, y: ship.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rand(.5, 1.1), max: 1.1, c: i % 3 ? '#93c5fd' : '#c4b5fd', r: rand(1.5, 3.5) });
+    }
+    const isBest = score > best;
+    if (isBest) { best = score; localStorage.setItem('si_best', best); }
+    setTimeout(() => showOver(isBest), 650);
+  }
+
+  function showOver(isBest) {
+    $('reason').textContent = `✖ build failed: ${lastHit}`;
+    $('final').textContent = score;
+    $('bestline').textContent = 'Tu mejor: ' + best;
+    $('newbest').classList.toggle('hidden', !isBest || score === 0);
+    const check = fnv(`${score}|${runMs}|${seed}|${SALT}`);
+    const title = `Ship It score: ${score}`;
+    const body = [
+      `Acabo de jugar **Ship It** y llevé mi deploy a **${score}** puntos. 🚀`,
+      '',
+      'Pulsa **Create** para publicar tu score: en unos segundos aparecerá en el ranking del perfil.',
+      '',
+      '<!-- No edites estas líneas: sirven para validar el score -->',
+      '```',
+      `score: ${score}`,
+      `time: ${runMs}`,
+      `seed: ${seed}`,
+      `check: ${check}`,
+      '```'
+    ].join('\n');
+    const pub = $('publish');
+    pub.href = `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+    pub.classList.toggle('hidden', score === 0);
+    $('over').classList.remove('hidden');
+  }
+
+  // ---------- entrada ----------
+  function press(e) {
+    if (e && e.target && e.target.closest && e.target.closest('a,button')) return;
+    if (state === 'play') thrust(); else if (state === 'start') start();
+  }
+  window.addEventListener('keydown', e => {
+    if (e.code === 'KeyM') { muted = !muted; localStorage.setItem('si_muted', muted ? '1' : '0'); return; }
+    if (['Space', 'ArrowUp', 'KeyW', 'Enter'].includes(e.code)) {
+      e.preventDefault();
+      if (e.repeat) return;
+      if (state === 'over') { if (!$('over').classList.contains('hidden')) start(); } else press();
+    }
+  });
+  cv.addEventListener('pointerdown', e => { e.preventDefault(); press(e); });
+  $('play').addEventListener('click', start);
+  $('again').addEventListener('click', start);
+
+  // ---------- lógica ----------
+  function spawnWall() {
+    const gap = Math.max(150, 210 - score * 1.5);
+    const top = rand(60, H - 60 - gap);
+    walls.push({ x: W + 40, w: 68, top, gap, passed: false, labels: [pick(BUGS), pick(BUGS)] });
+    if (Math.random() < .5) checks.push({ x: W + 40 + 34, y: top + gap / 2, p: rand(0, 6) });
+  }
+
+  function update(dt) {
+    time += dt;
+    if (shake > 0) shake = Math.max(0, shake - 40 * dt);
+    if (flash > 0) flash = Math.max(0, flash - 2.5 * dt);
+    const sp = state === 'start' ? 120 : state === 'play' ? speed : 0;
+    gridOff = (gridOff + sp * dt) % 32;
+
+    if (state === 'start') {
+      ship.y = 250 + Math.sin(time * 2.2) * 16; ship.rot = Math.cos(time * 2.2) * .1;
+    }
+
+    if (state === 'play') {
+      speed = Math.min(430, 250 + score * 5);
+      ship.vy = Math.min(ship.vy + 1050 * dt, 620);
+      ship.y += ship.vy * dt;
+      ship.rot = Math.max(-.45, Math.min(1, ship.vy / 650));
+      if (ship.y < 10 || ship.y > H - 10) crash('out of bounds');
+
+      spawnX -= speed * dt;
+      if (spawnX <= 0) { spawnWall(); spawnX = 300; }
+
+      for (const w of walls) {
+        w.x -= speed * dt;
+        if (!w.passed && w.x + w.w < ship.x - 14) { w.passed = true; score++; tone(880, .06, 'sine', .03); }
+        const hx = ship.x - 15, hy = ship.y - 8, hw = 32, hh = 16;
+        if (state === 'play' && hx < w.x + w.w && hx + hw > w.x && (hy < w.top || hy + hh > w.top + w.gap)) crash(hy < w.top ? w.labels[0] : w.labels[1]);
+      }
+      walls = walls.filter(w => w.x > -100);
+
+      for (const c of checks) {
+        c.x -= speed * dt;
+        if (!c.got && Math.hypot(c.x - ship.x, c.y - ship.y) < 26) {
+          c.got = true; score += 2; flash = .15;
+          tone(988, .08, 'sine', .04); setTimeout(() => tone(1319, .12, 'sine', .04), 70);
+          for (let i = 0; i < 12; i++) { const a = rand(0, 6.3); particles.push({ x: c.x, y: c.y, vx: Math.cos(a) * 140, vy: Math.sin(a) * 140, life: .4, max: .4, c: '#4ade80', r: 2 }); }
+        }
+      }
+      checks = checks.filter(c => c.x > -40 && !c.got);
+    }
+
+    if (state !== 'over') {
+      ship.trail.push({ x: ship.x - 16, y: ship.y });
+      if (ship.trail.length > 22) ship.trail.shift();
+      ship.trail.forEach(p => p.x -= Math.max(sp, 120) * dt);
+    }
+
+    particles.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= .98; p.vy *= .98; p.life -= dt; });
+    particles = particles.filter(p => p.life > 0);
+  }
+
+  // ---------- dibujo ----------
+  const blobs = [
+    { x: 230, y: 120, r: 340, c: '59,130,246', a: .30, sx: .13, sy: .17 },
+    { x: 700, y: 400, r: 360, c: '139,92,246', a: .26, sx: .11, sy: .09 },
+    { x: 560, y: 40, r: 280, c: '6,182,212', a: .18, sx: .07, sy: .12 }
+  ];
+  function drawBg() {
+    ctx.fillStyle = '#0a0b10'; ctx.fillRect(0, 0, W, H);
+    for (const b of blobs) {
+      const x = b.x + Math.sin(time * b.sx * 2) * 120, y = b.y + Math.cos(time * b.sy * 2) * 50;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, b.r);
+      g.addColorStop(0, `rgba(${b.c},${b.a})`); g.addColorStop(1, `rgba(${b.c},0)`);
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    }
+    ctx.fillStyle = 'rgba(255,255,255,.07)';
+    for (let x = -gridOff; x < W; x += 32) for (let y = 8; y < H; y += 32) ctx.fillRect(x, y, 1.5, 1.5);
+    const v = ctx.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, W * .65);
+    v.addColorStop(0, 'rgba(10,11,16,0)'); v.addColorStop(1, 'rgba(10,11,16,.85)');
+    ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  }
+
+  function drawWalls() {
+    ctx.font = '12px "Cascadia Code", Consolas, monospace'; ctx.textAlign = 'center';
+    for (const w of walls) {
+      const parts = [[-20, w.top + 20, w.labels[0], w.top - 16], [w.top + w.gap, H - w.top - w.gap + 20, w.labels[1], w.top + w.gap + 26]];
+      for (const [y, h, label, ly] of parts) {
+        ctx.save();
+        ctx.shadowColor = 'rgba(96,165,250,.35)'; ctx.shadowBlur = 24;
+        const g = ctx.createLinearGradient(w.x, 0, w.x + w.w, 0);
+        g.addColorStop(0, '#141a2e'); g.addColorStop(1, '#10142a');
+        ctx.fillStyle = g; rr(w.x, y, w.w, h, 12); ctx.fill();
+        ctx.shadowBlur = 0; ctx.strokeStyle = 'rgba(147,197,253,.35)'; ctx.lineWidth = 1; ctx.stroke();
+        const eg = ctx.createLinearGradient(w.x, 0, w.x + w.w, 0);
+        eg.addColorStop(0, 'rgba(96,165,250,0)'); eg.addColorStop(.5, 'rgba(147,197,253,.9)'); eg.addColorStop(1, 'rgba(167,139,250,0)');
+        ctx.fillStyle = eg;
+        ctx.fillRect(w.x + 8, y === -20 ? y + h - 1.5 : y, w.w - 16, 1.5);
+        ctx.fillStyle = 'rgba(232,236,245,.55)';
+        ctx.fillText(label, w.x + w.w / 2, ly);
+        ctx.restore();
+      }
+    }
+  }
+
+  function drawChecks() {
+    for (const c of checks) {
+      const y = c.y + Math.sin(time * 4 + c.p) * 4;
+      ctx.save(); ctx.translate(c.x, y);
+      ctx.shadowColor = '#4ade80'; ctx.shadowBlur = 16;
+      ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, 11, 0, 7); ctx.stroke();
+      ctx.shadowBlur = 0; ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(-5, 0); ctx.lineTo(-1.5, 4); ctx.lineTo(5.5, -4); ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  function drawShip() {
+    ctx.save(); ctx.lineCap = 'round';
+    for (let i = 1; i < ship.trail.length; i++) {
+      const a = ship.trail[i - 1], b = ship.trail[i], k = i / ship.trail.length;
+      ctx.strokeStyle = `rgba(96,165,250,${k * .55})`; ctx.lineWidth = 1 + k * 4;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+    ctx.restore();
+    if (state === 'over') return;
+    ctx.save();
+    ctx.translate(ship.x, ship.y); ctx.rotate(ship.rot);
+    ctx.shadowColor = 'rgba(147,197,253,.9)'; ctx.shadowBlur = 22;
+    const g = ctx.createLinearGradient(-16, 0, 22, 0); g.addColorStop(0, '#a5b4fc'); g.addColorStop(1, '#ffffff');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.moveTo(22, 0); ctx.lineTo(-14, -12); ctx.lineTo(-7, 0); ctx.lineTo(-14, 12); ctx.closePath(); ctx.fill();
+    ctx.shadowBlur = 0; ctx.fillStyle = 'rgba(96,165,250,.9)';
+    ctx.beginPath(); ctx.arc(-9 - Math.random() * 3, 0, 2.5, 0, 7); ctx.fill();
+    ctx.restore();
+  }
+
+  function drawParticles() {
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    particles.forEach(p => { ctx.globalAlpha = Math.max(0, p.life / p.max); ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); });
+    ctx.restore();
+  }
+
+  function drawHud() {
+    if (state !== 'play') return;
+    ctx.save();
+    ctx.textAlign = 'center'; ctx.font = '700 56px "Segoe UI", "Helvetica Neue", Arial, sans-serif';
+    ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fillText(score, W / 2, 78);
+    ctx.font = '12px "Cascadia Code", Consolas, monospace'; ctx.fillStyle = 'rgba(124,138,168,.9)';
+    ctx.textAlign = 'left'; ctx.fillText('best ' + best, 18, 28);
+    ctx.textAlign = 'right'; ctx.fillText(muted ? 'sound off · M' : 'sound on · M', W - 18, 28);
+    ctx.restore();
+  }
+
+  function frame() {
+    ctx.save();
+    if (shake) ctx.translate(rand(-shake, shake) * .5, rand(-shake, shake) * .5);
+    drawBg(); drawWalls(); drawChecks(); drawParticles(); drawShip(); drawHud();
+    ctx.restore();
+    if (flash) { ctx.fillStyle = `rgba(255,255,255,${flash * .18})`; ctx.fillRect(0, 0, W, H); }
+    if (state !== 'play') { ctx.fillStyle = state === 'over' ? 'rgba(10,11,16,.72)' : 'rgba(10,11,16,.25)'; ctx.fillRect(0, 0, W, H); }
+  }
+
+  let last = performance.now();
+  function loop(now) {
+    let dt = Math.min(.05, (now - last) / 1000); last = now;
+    while (dt > 0) { const s = Math.min(dt, 1 / 120); update(s); dt -= s; }
+    frame();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  // ---------- ranking ----------
+  function renderBoard(list) {
+    const ol = document.querySelector('#board1 ol');
+    if (!list.length) { ol.innerHTML = '<li><span>Aún nadie. ¡Sé el primero!</span><span>—</span></li>'; return; }
+    ol.innerHTML = '';
+    list.slice(0, 5).forEach((e, i) => {
+      const li = document.createElement('li');
+      const a = document.createElement('span'); a.textContent = `${i + 1}. ${e.user}`;
+      const b = document.createElement('span'); b.textContent = e.score;
+      li.append(a, b); ol.append(li);
+    });
+  }
+  fetch('../leaderboard.json?t=' + Date.now()).then(r => r.ok ? r.json() : { players: [] })
+    .then(d => renderBoard(d.players || [])).catch(() => renderBoard([]));
+})();
+</script>
+</body>
+</html>
