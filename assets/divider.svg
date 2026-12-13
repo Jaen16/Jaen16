@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="8" viewBox="0 0 900 8" role="img" aria-label="">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0"/>
+      <stop offset=".2" stop-color="#3b82f6" stop-opacity=".55"/>
+      <stop offset=".8" stop-color="#a855f7" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="160" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#60a5fa" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#c4b5fd" stop-opacity="1"/>
+      <stop offset="1" stop-color="#60a5fa" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="3.25" width="900" height="1.5" rx=".75" fill="url(#base)"/>
+  <rect x="-160" y="2.5" width="160" height="3" rx="1.5" fill="url(#shine)">
+    <animate attributeName="x" values="-160;900" dur="4s" repeatCount="indefinite"/>
+  </rect>
+</svg>
